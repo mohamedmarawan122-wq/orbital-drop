@@ -73,13 +73,13 @@ footer{border-top:1px solid #ffffff12;padding:34px;display:flex;justify-content:
 <section class="story" id="story">
 <div>
 <h2 class="sec">Built for<br>the void.</h2>
-<p class="sub" style="margin-top:16px">Every panel of this page is part of the demo: the starfield is live code, the helmet is re-keyed in your browser from a studio photo, and the reserve flow below is a simulation. This is what a launch page for a streetwear drop can feel like.</p>
+<p class="sub" style="margin-top:16px">Every panel of this page is part of the demo: the starfield is live code, the figure is re-coloured live in your browser, and the reserve flow below is a simulation. This is what a launch page for a streetwear drop can feel like.</p>
 </div>
 <div>
 <div class="spec"><b>Shell</b><span>Concept polycarbonate</span></div>
 <div class="spec"><b>Visor</b><span>Illustrative smoke tint</span></div>
 <div class="spec"><b>Liner</b><span>Concept knit</span></div>
-<div class="spec"><b>Signal</b><span>LED strip, illustrative</span></div>
+<div class="spec"><b>Signal</b><span>Light orb, illustrative</span></div>
 <div class="spec"><b>Status</b><span>Demo - not for sale</span></div>
 </div>
 </section>
@@ -96,7 +96,7 @@ footer{border-top:1px solid #ffffff12;padding:34px;display:flex;justify-content:
 </div></div>
 <footer><span>ORBITAL - concept drop</span><span>Design study / demo</span><span>No real orders</span></footer>
 <script>
-const HELM='https://images.pexels.com/photos/5255315/pexels-photo-5255315.jpeg?auto=compress&cs=tinysrgb&w=900';
+const HELM='https://images.pexels.com/photos/7169833/pexels-photo-7169833.jpeg?auto=compress&cs=tinysrgb&w=900';
 /* starfield */
 const sc=document.getElementById('stars'),sx=sc.getContext('2d');let SW,SH,stars=[];
 function siz(){SW=sc.width=sc.offsetWidth*devicePixelRatio;SH=sc.height=sc.offsetHeight*devicePixelRatio;
@@ -115,12 +115,7 @@ let keyed=null; // offscreen keyed sprite
 function keyTo(cv,tint){const x=cv.getContext('2d');cv.width=im.width;cv.height=im.height;
 try{
 if(!keyed){keyed=document.createElement('canvas');keyed.width=im.width;keyed.height=im.height;
-const kx=keyed.getContext('2d');kx.drawImage(im,0,0);const d=kx.getImageData(0,0,im.width,im.height),p=d.data;
-for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2];const m=Math.min(r,g,b);
-const whiteness=(m-205)/50; // 0 below 205, 1 above 255
-if(whiteness>0){const a=1-Math.min(1,whiteness);p[i+3]=Math.round(p[i+3]*a);
-const dk=.92;p[i]*=dk;p[i+1]*=dk;p[i+2]*=dk;}}
-kx.putImageData(d,0,0);}
+const kx=keyed.getContext('2d');kx.drawImage(im,0,0);}
 x.clearRect(0,0,cv.width,cv.height);x.drawImage(keyed,0,0);
 if(tint&&tint!=='#ffffff'){x.globalCompositeOperation='multiply';x.fillStyle=tint;x.fillRect(0,0,cv.width,cv.height);
 x.globalCompositeOperation='destination-in';x.drawImage(keyed,0,0);x.globalCompositeOperation='source-over';}
