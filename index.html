@@ -194,7 +194,7 @@ composer.addPass(bloom);composer.addPass(new OutputPass());
 /* ---------- colourways ---------- */
 const tgt={shell:new THREE.Color(WAYS[0].shell),visor:new THREE.Color(WAYS[0].visor),orb:new THREE.Color(WAYS[0].orb),rim:new THREE.Color(WAYS[0].rim)};
 function setWay(i,inst){sel=i;const w=WAYS[i];
-if(inst){mShell.color.set(w.shell);mVisor.color.set(w.visor);mRim.color.set(w.rim);mOrb.emissive.set(w.orb);orbLight.color.set(w.orb);mGlow.color.set(w.orb);rimL.color.set(w.orb)}
+if(inst){mShell.color.set(w.shell);mVisor.color.set(w.visor);mRim.color.set(w.rim);mOrb.emissive.set(w.orb);orbLight.color.set(w.orb);mGlow.color.set(w.orb);rimL.color.set(w.orb);tgt.shell.set(w.shell);tgt.visor.set(w.visor);tgt.orb.set(w.orb);tgt.rim.set(w.rim)}
 else{tgt.shell.set(w.shell);tgt.visor.set(w.visor);tgt.orb.set(w.orb);tgt.rim.set(w.rim)}
 $('wayname').textContent=w.n;
 document.querySelectorAll('.way').forEach((el,j)=>el.classList.toggle('sel',j===i));
