@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORBITAL (concept drop)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050508;--ink:#eceaf2;--ac:#8f7bff;--dim:#8a8798}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 34px;mix-blend-mode:difference}
+nav .logo{font-family:Archivo;font-weight:900;font-stretch:125%;letter-spacing:.06em;font-size:18px}
+nav button{background:none;border:1px solid #ffffff55;color:#fff;font:inherit;font-size:12px;letter-spacing:.22em;padding:9px 16px;cursor:pointer;text-transform:uppercase}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.giant{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Archivo;font-weight:900;font-stretch:125%;font-size:clamp(90px,17vw,300px);letter-spacing:.01em;color:transparent;-webkit-text-stroke:1.5px #ffffff2e;white-space:nowrap;user-select:none;pointer-events:none}
+.giant b{color:#ffffff08;-webkit-text-stroke:0;font-weight:900}
+.helmwrap{position:relative;z-index:3;width:min(46vh,78vw);aspect-ratio:3/4;will-change:transform}
+.helmwrap canvas,.helmwrap img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 60px #8f7bff33)}
+.hero .tag{position:absolute;z-index:4;left:34px;bottom:38px;max-width:330px}
+.hero .tag h1{font-family:Archivo;font-weight:800;font-size:clamp(22px,3vw,34px);line-height:1.05;text-transform:uppercase}
+.hero .tag p{color:var(--dim);font-size:13px;margin-top:10px;line-height:1.5}
+.hero .meta{position:absolute;z-index:4;right:34px;bottom:38px;text-align:right;font-size:11px;letter-spacing:.28em;color:var(--dim);text-transform:uppercase;line-height:2}
+.scrolldn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;font-size:10px;letter-spacing:.4em;color:var(--dim);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,7px)}}
+.marquee{border-block:1px solid #ffffff14;padding:16px 0;overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 22s linear infinite;font-family:Archivo;font-weight:700;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#ffffff66}
+.marquee span{margin:0 28px}.marquee i{color:var(--ac);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 34px;max-width:1200px;margin:0 auto}
+h2.sec{font-family:Archivo;font-weight:900;font-stretch:110%;font-size:clamp(34px,5.5vw,72px);text-transform:uppercase;line-height:.98;margin-bottom:14px}
+.sub{color:var(--dim);font-size:14px;max-width:520px;line-height:1.6}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.way{background:#0c0c12;border:1px solid #ffffff10;border-radius:18px;padding:26px 22px 22px;cursor:pointer;transition:transform .35s,border-color .35s;position:relative;overflow:hidden}
+.way:hover{transform:translateY(-6px);border-color:#8f7bff66}
+.way .cv{height:230px;display:grid;place-items:center}
+.way canvas{max-height:100%;max-width:100%;transition:filter .4s}
+.way h3{font-family:Archivo;font-weight:800;font-size:17px;text-transform:uppercase;margin-top:14px}
+.way p{color:var(--dim);font-size:12px;margin-top:5px}
+.way .pick{margin-top:14px;display:inline-block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ac)}
+.way.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 18px 50px -20px #8f7bff55}
+.story{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.spec{border-top:1px solid #ffffff14;padding:15px 0;display:flex;justify-content:space-between;font-size:13px}
+.spec b{font-weight:500}.spec span{color:var(--dim)}
+.panel{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:#050508d9;backdrop-filter:blur(8px)}
+.panel.on{display:grid}
+.card{width:min(480px,92vw);background:#0e0e15;border:1px solid #ffffff1a;border-radius:22px;padding:34px 30px}
+.card h3{font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:24px}
+.card .note{font-size:11.5px;color:var(--ac);letter-spacing:.12em;text-transform:uppercase;margin:10px 0 20px;line-height:1.7}
+.card label{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin:16px 0 7px}
+.card input,.card select{width:100%;background:#050508;border:1px solid #ffffff22;color:var(--ink);font:inherit;font-size:14px;padding:12px 13px;border-radius:10px;outline:none}
+.card input:focus,.card select:focus{border-color:var(--ac)}
+.card .go{width:100%;margin-top:24px;background:var(--ink);color:#050508;border:0;font:inherit;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px;padding:15px;border-radius:12px;cursor:pointer}
+.card .ghost{width:100%;margin-top:10px;background:none;border:0;color:var(--dim);font:inherit;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:10px;cursor:pointer}
+.done{text-align:center;padding:14px 0 4px}
+.done .big{font-family:Archivo;font-weight:900;font-size:26px;text-transform:uppercase}
+.done p{color:var(--dim);font-size:13px;margin-top:12px;line-height:1.6}
+footer{border-top:1px solid #ffffff12;padding:34px;display:flex;justify-content:space-between;color:var(--dim);font-size:11px;letter-spacing:.2em;text-transform:uppercase;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.ways{grid-template-columns:1fr}.story{grid-template-columns:1fr}.hero .meta{display:none}.hero .tag{left:20px;bottom:24px}nav{padding:16px 20px}}
+</style></head><body>
+<nav><div class="logo">ORBITAL</div><button id="rsv">Reserve (demo)</button></nav>
+<header class="hero" id="top">
+<canvas id="stars"></canvas>
+<div class="giant" id="giant">SPACE<b>&nbsp;</b>STREET</div>
+<div class="helmwrap" id="helmwrap"><canvas id="helm"></canvas></div>
+<div class="tag"><h1>Headgear for the space street.</h1><p>Concept drop 01. A demo storefront built as a design study - nothing here is a real product or shop.</p></div>
+<div class="meta">Concept drop 01<br>3 colourways<br>Demo only</div>
+<div class="scrolldn">SCROLL</div>
+</header>
+<div class="marquee"><div id="mq"></div></div>
+<section id="drop">
+<h2 class="sec">Three ways<br>to leave Earth.</h2>
+<p class="sub">Pick a colourway. The render updates live - same shell, different signal. Concept product; details are illustrative.</p>
+<div class="ways" id="ways"></div>
+</section>
+<section class="story" id="story">
+<div>
+<h2 class="sec">Built for<br>the void.</h2>
+<p class="sub" style="margin-top:16px">Every panel of this page is part of the demo: the starfield is live code, the helmet is re-keyed in your browser from a studio photo, and the reserve flow below is a simulation. This is what a launch page for a streetwear drop can feel like.</p>
+</div>
+<div>
+<div class="spec"><b>Shell</b><span>Concept polycarbonate</span></div>
+<div class="spec"><b>Visor</b><span>Illustrative smoke tint</span></div>
+<div class="spec"><b>Liner</b><span>Concept knit</span></div>
+<div class="spec"><b>Signal</b><span>LED strip, illustrative</span></div>
+<div class="spec"><b>Status</b><span>Demo - not for sale</span></div>
+</div>
+</section>
+<div class="panel" id="panel"><div class="card" id="card">
+<h3 id="ptitle">Reserve</h3>
+<div class="note">Demo reservation. Use made-up details only. Nothing is saved or sent, and this concept product is not for sale.</div>
+<form id="form">
+<label>Colourway</label><select id="fway"></select>
+<label>Size</label><select><option>S</option><option selected>M</option><option>L</option><option>XL</option></select>
+<label>Name</label><input autocomplete="off" placeholder="Made-up name">
+<button class="go" type="submit">Place demo reservation</button>
+</form>
+<button class="ghost" id="close">Back</button>
+</div></div>
+<footer><span>ORBITAL - concept drop</span><span>Design study / demo</span><span>No real orders</span></footer>
+<script>
+const HELM='https://images.pexels.com/photos/5255315/pexels-photo-5255315.jpeg?auto=compress&cs=tinysrgb&w=900';
+/* starfield */
+const sc=document.getElementById('stars'),sx=sc.getContext('2d');let SW,SH,stars=[];
+function siz(){SW=sc.width=sc.offsetWidth*devicePixelRatio;SH=sc.height=sc.offsetHeight*devicePixelRatio;
+stars=Array.from({length:170},()=>({x:Math.random()*SW,y:Math.random()*SH,r:Math.random()*1.4+.3,s:Math.random()*.25+.05,tw:Math.random()*6.28}))}
+siz();addEventListener('resize',siz);
+let mx=0,my=0;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+(function loop(t){sx.clearRect(0,0,SW,SH);
+for(const s of stars){s.y-=s.s;if(s.y<0)s.y=SH;const a=.4+.6*Math.abs(Math.sin(t/900+s.tw));
+sx.fillStyle=`rgba(236,234,242,${a*.8})`;sx.beginPath();sx.arc(s.x+mx*30*s.r,s.y+my*30*s.r,s.r*devicePixelRatio*.7,0,7);sx.fill()}
+requestAnimationFrame(loop)})(0);
+/* helmet keying: white studio bg -> transparent, over live starfield */
+const WAYS=[['Lunar white','#ffffff','Clean shell, white signal'],['Eclipse violet','#a78bff','Smoked shell, violet signal'],['Signal ember','#ff9e64','Dark shell, ember signal']];
+const im=new Image();im.crossOrigin='anonymous';im.src=HELM;
+const hw=document.getElementById('helmwrap'),hc=document.getElementById('helm');
+let keyed=null; // offscreen keyed sprite
+function keyTo(cv,tint){const x=cv.getContext('2d');cv.width=im.width;cv.height=im.height;
+try{
+if(!keyed){keyed=document.createElement('canvas');keyed.width=im.width;keyed.height=im.height;
+const kx=keyed.getContext('2d');kx.drawImage(im,0,0);const d=kx.getImageData(0,0,im.width,im.height),p=d.data;
+for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2];const m=Math.min(r,g,b);
+const whiteness=(m-205)/50; // 0 below 205, 1 above 255
+if(whiteness>0){const a=1-Math.min(1,whiteness);p[i+3]=Math.round(p[i+3]*a);
+const dk=.92;p[i]*=dk;p[i+1]*=dk;p[i+2]*=dk;}}
+kx.putImageData(d,0,0);}
+x.clearRect(0,0,cv.width,cv.height);x.drawImage(keyed,0,0);
+if(tint&&tint!=='#ffffff'){x.globalCompositeOperation='multiply';x.fillStyle=tint;x.fillRect(0,0,cv.width,cv.height);
+x.globalCompositeOperation='destination-in';x.drawImage(keyed,0,0);x.globalCompositeOperation='source-over';}
+}catch(e){cv.style.display='none';if(!cv.parentNode.querySelector('img')){const f=new Image();f.src=HELM;cv.parentNode.appendChild(f);}}}
+im.onload=()=>{keyTo(hc,'#ffffff');
+const ways=document.getElementById('ways');
+WAYS.forEach((w,i)=>{const el=document.createElement('div');el.className='way';
+el.innerHTML=`<div class="cv"><canvas width="6" height="8"></canvas></div><h3>${w[0]}</h3><p>${w[2]}. Concept product, details illustrative.</p><span class="pick">Select colourway</span>`;
+el.onclick=()=>{document.querySelectorAll('.way').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');
+document.getElementById('fway').value=w[0];keyTo(hc,w[1])};
+ways.appendChild(el);keyTo(el.querySelector('canvas'),w[1])});};
+im.onerror=()=>{hc.style.display='none';const f=new Image();f.src=HELM;hw.appendChild(f)};
+/* parallax tilt */
+addEventListener('mousemove',()=>{hw.style.transform=`rotateY(${mx*14}deg) rotateX(${-my*10}deg) translate(${mx*18}px,${my*14}px)`;
+document.getElementById('giant').style.transform=`translate(calc(-50% + ${mx*-26}px),calc(-50% + ${my*-18}px))`});
+/* marquee */
+document.getElementById('mq').innerHTML=('<span>ORBITAL</span><i>·</i><span>SPACE STREET</span><i>·</i><span>CONCEPT DROP 01</span><i>·</i><span>DEMO ONLY</span><i>·</i>').repeat(4);
+/* reserve panel */
+const panel=document.getElementById('panel'),sel=document.getElementById('fway');
+WAYS.forEach(w=>sel.add(new Option(w[0],w[0])));
+document.getElementById('rsv').onclick=()=>panel.classList.add('on');
+document.getElementById('close').onclick=()=>panel.classList.remove('on');
+panel.onclick=e=>{if(e.target===panel)panel.classList.remove('on')};
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+document.getElementById('card').innerHTML=`<div class="done"><div class="big">Noted.</div><p>This was a demo reservation for a concept product. Nothing was saved, sent or charged, and no real order exists.</p><button class="ghost" onclick="document.getElementById('panel').classList.remove('on')">Close</button></div>`};
+</script></body></html>
